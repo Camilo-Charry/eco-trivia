@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco-Trivia: Ecosistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Pantalla de inicio -->
+    <section class="screen screen--start" id="screen-start" aria-labelledby="start-title">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">🌿</div>
+        <h1 id="start-title">Eco‑Trivia: Ecosistemas</h1>
+        <p class="brand__subtitle">¡Pon a prueba tus conocimientos y cuida el planeta!</p>
+      </div>
+      <form id="player-form" class="card card--glass" autocomplete="off">
+        <label class="input">
+          <span>Tu nombre</span>
+          <input id="player-name" type="text" placeholder="Escribe tu nombre" maxlength="30" required />
+        </label>
+        <button id="btn-start" type="submit" class="btn btn--primary">Comenzar</button>
+      </form>
+      <details class="howto">
+        <summary>¿Cómo se juega?</summary>
+        <ul>
+          <li>Responde preguntas con opciones A, B, C, D.</li>
+          <li>Hay 3 dificultades: Fácil, Medio y Difícil (6 niveles cada una).</li>
+          <li>Avanza al siguiente nivel al acertar. ¡Completa los 18 niveles!</li>
+          <li>Comodines: <b>50/50</b>, <b>Consejo verde</b> y <b>Eco‑salto</b>.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Pantalla del juego -->
+    <section class="screen screen--game hidden" id="screen-game" aria-live="polite">
+      <header class="game-topbar">
+        <div class="player-pill" id="player-pill">Jugador</div>
+        <div class="progress">
+          <div class="chip" id="chip-difficulty">Fácil</div>
+          <div class="levels">
+            <div class="levels__bar"><div id="levels-bar-inner"></div></div>
+            <div class="levels__text"><span id="level-text">Nivel 1/18</span></div>
+          </div>
+        </div>
+        <nav class="lifelines">
+          <button class="lifeline" id="lifeline-5050" type="button" title="Elimina 2 opciones incorrectas">50/50</button>
+          <button class="lifeline" id="lifeline-hint" type="button" title="Muestra un consejo verde">Consejo verde</button>
+          <button class="lifeline" id="lifeline-skip" type="button" title="Salta esta pregunta">Eco‑salto</button>
+        </nav>
+      </header>
+
+      <main class="board card card--neon">
+        <figure class="question-media">
+          <img id="question-image" alt="Imagen relacionada con la pregunta" />
+          <figcaption id="question-caption" class="caption"></figcaption>
+        </figure>
+
+        <div class="question-area">
+          <h2 id="question-text"></h2>
+          <div class="answers-grid" role="group" aria-label="Opciones de respuesta"></div>
+        </div>
+      </main>
+
+      <!-- Tip overlay -->
+      <div id="tip-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tip-title">
+        <div class="overlay__content card card--glass">
+          <h3 id="tip-title">Consejo ecológico</h3>
+          <p id="tip-text"></p>
+          <button id="tip-close" class="btn btn--primary" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <!-- Resultado mini-modal -->
+      <div id="result-overlay" class="overlay overlay--mini hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div class="overlay__content card card--glass mini-modal" id="result-modal">
+          <h3 id="result-title">Resultado</h3>
+          <p id="result-text"></p>
+          <button id="result-continue" class="btn btn--primary" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <div id="feedback" class="toast" aria-live="assertive"></div>
+    </section>
+
+    <!-- Pantalla final -->
+    <section class="screen screen--end hidden" id="screen-end" aria-labelledby="end-title">
+      <div class="card card--glass end-card">
+        <h2 id="end-title">¡Gran trabajo, <span id="end-player"></span>! 🌎</h2>
+        <p>Completaste los 18 niveles. Aquí está tu resumen:</p>
+        <ul class="summary">
+          <li>Fácil acertadas: <b id="sum-easy">0</b> / 6</li>
+          <li>Medio acertadas: <b id="sum-medium">0</b> / 6</li>
+          <li>Difícil acertadas: <b id="sum-hard">0</b> / 6</li>
+          <li>Fácil incorrectas: <b id="sum-wrong-easy">0</b> / 6</li>
+          <li>Medio incorrectas: <b id="sum-wrong-medium">0</b> / 6</li>
+          <li>Difícil incorrectas: <b id="sum-wrong-hard">0</b> / 6</li>
+          <li>Total correctas: <b id="sum-total-correct">0</b> / 18</li>
+          <li>Total incorrectas: <b id="sum-total-wrong">0</b> / 18</li>
+          <li>Comodines usados: <b id="sum-lifelines">0</b> / 3</li>
+          <li>Tiempo total: <b id="sum-time">0:00</b></li>
+        </ul>
+
+        <div class="actions">
+          <button id="btn-restart" class="btn" type="button">Jugar otra vez</button>
+          <button id="btn-exit" class="btn btn--primary" type="button">Salir</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
